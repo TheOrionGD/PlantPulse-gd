@@ -1,13 +1,13 @@
 <?php
 // ============================================================
-// PlantPulse — Update Sensor Catalog Prices (INR ₹)
+// Plantoirg — Update Sensor Catalog Prices (INR ₹)
 // Usage: php scripts/update_inr_catalog.php
 // ============================================================
 
 require_once dirname(__DIR__) . '/api/config.php';
 
 echo "=========================================\n";
-echo "PlantPulse Sensor Catalog Update Utility\n";
+echo "Plantoirg Sensor Catalog Update Utility\n";
 echo "=========================================\n\n";
 
 try {

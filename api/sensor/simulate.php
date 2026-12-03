@@ -100,6 +100,6 @@ try {
         'alert_message'  => $alertMsg
     ]);
 } catch (Exception $e) {
-    error_log('[PlantPulse Simulate Error] ' . $e->getMessage());
+    error_log('[Plantoirg Simulate Error] ' . $e->getMessage());
     respond(['success' => false, 'message' => 'Failed to simulate sensor feed. Please try again.'], 500);
 }

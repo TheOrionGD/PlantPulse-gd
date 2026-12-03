@@ -5,10 +5,10 @@ plugins {
 }
 
 android {
-    namespace = "com.example.plantpulse"
+    namespace = "com.example.plantoirg"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.plantpulse.app"
+        applicationId = "com.plantoirg.app"
         minSdk = 24
         targetSdk = 36
         versionCode = 20101
@@ -18,10 +18,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("../keystore/plantpulse-release.jks")
-            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "PlantPulse2026"
-            keyAlias = System.getenv("KEY_ALIAS") ?: "plantpulse"
-            keyPassword = System.getenv("KEY_PASSWORD") ?: "PlantPulse2026"
+            storeFile = file("../keystore/plantoirg-release.jks")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "Plantoirg2026"
+            keyAlias = System.getenv("KEY_ALIAS") ?: "plantoirg"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "Plantoirg2026"
         }
     }
 

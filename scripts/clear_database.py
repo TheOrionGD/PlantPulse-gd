@@ -1,5 +1,5 @@
 """
-PlantPulse — Database Clearing Utility
+Plantoirg — Database Clearing Utility
 Clears all mock, sample, and seed data from the live database.
 Resets all tables to a clean state for production use.
 """
@@ -13,11 +13,11 @@ def clear_database():
     port = 4000
     user = "3VEVapfdKd76Mj2.root"
     password = "GGItfuRlQalZdYH6"
-    database = "plantpulse"
+    database = "plantoirg"
     ca_path = "isrgrootx1.pem"
 
     print("=========================================")
-    print("🧹 PlantPulse Database Clearing Engine")
+    print("🧹 Plantoirg Database Clearing Engine")
     print(f"Connecting to: {host}:{port} ({database})...")
     print("=========================================")
 

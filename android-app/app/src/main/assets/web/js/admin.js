@@ -1,4 +1,4 @@
-// PlantPulse — Admin Studio JavaScript (Shared Server-Side Persistence)
+// Plantoirg — Admin Studio JavaScript (Shared Server-Side Persistence)
 
 let adminOrders = [];
 let currentCodingOrder = null;
@@ -93,7 +93,7 @@ async function loadAdminOrders(isSilent = false) {
         </div>`;
     }
   } catch (err) {
-    console.error('[PlantPulse Admin] Error loading live orders:', err);
+    console.error('[Plantoirg Admin] Error loading live orders:', err);
     if (spinner) spinner.style.display = 'none';
     if (!isSilent) {
       container.innerHTML = `
@@ -127,7 +127,7 @@ function renderAdminOrderCard(order) {
             ${order.emoji || '🌱'} ${order.plant_name} <span style="font-size:14px; color:var(--text-2)">(${order.plant_type})</span>
           </h3>
           <div style="font-size:13px; color:var(--text-2); margin-top:2px">
-            Buyer: <strong>${order.user_name || order.shipping_name || 'Customer'}</strong> (${order.user_email || 'customer@plantpulse.app'})
+            Buyer: <strong>${order.user_name || order.shipping_name || 'Customer'}</strong> (${order.user_email || 'customer@plantoirg.app'})
           </div>
         </div>
         <div style="text-align:right">
@@ -255,7 +255,7 @@ function setupAdminHandlers() {
         saveBtn.textContent = '⚡ Program & Code Sensor';
       }
     } catch (err) {
-      console.error('[PlantPulse Admin] Error submitting sensor code:', err);
+      console.error('[Plantoirg Admin] Error submitting sensor code:', err);
       errEl.textContent = 'Failed to connect to shared backend: ' + (err.message || 'Network error');
       errEl.className = 'alert-msg show error';
       saveBtn.disabled = false;
@@ -284,7 +284,7 @@ function setupAdminHandlers() {
   cloudBtn?.addEventListener('click', () => {
     const current = localStorage.getItem('pm_cloud_api_url') || BASE_URL;
     const input = prompt(
-      "Enter your shared Cloud Backend API URL:\n(e.g. https://plantpulse.free.nf/api or https://plantpulse.onrender.com/api)\nLeave empty to reset to auto-detect:",
+      "Enter your shared Cloud Backend API URL:\n(e.g. https://plantoirg.free.nf/api or https://plantoirg.onrender.com/api)\nLeave empty to reset to auto-detect:",
       current
     );
     if (input !== null) {
@@ -312,7 +312,7 @@ window.updateOrderStatus = async function(orderId, status) {
       showToast(data.message || 'Status update failed on server', 'error');
     }
   } catch (err) {
-    console.error('[PlantPulse Admin] Update status error:', err);
+    console.error('[Plantoirg Admin] Update status error:', err);
     showToast('Network error while updating order status on shared database', 'error');
   } finally {
     updatingStatusOrderId = null;

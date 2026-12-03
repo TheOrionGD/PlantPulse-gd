@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:windowSoftInputMode="adjustResize"
-        android:theme="@style/Theme.PlantPulse">
+        android:theme="@style/Theme.Plantoirg">
         <activity
             android:name=".MainActivity"
             android:exported="true"

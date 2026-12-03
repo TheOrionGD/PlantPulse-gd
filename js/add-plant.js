@@ -161,10 +161,10 @@ function setupFormSubmit() {
         submitBtn.textContent = '🌱 Add Plant';
       }
     } catch (err) {
-      console.warn('[PlantPulse Add Plant] Hybrid store fallback:', err);
-      if (window.PlantPulseHybridStore) {
+      console.warn('[Plantoirg Add Plant] Hybrid store fallback:', err);
+      if (window.PlantoirgHybridStore) {
         const apiKey = 'key_' + Math.random().toString(36).substring(2, 10);
-        const newPlant = window.PlantPulseHybridStore.savePlant({
+        const newPlant = window.PlantoirgHybridStore.savePlant({
           name, type, location,
           ideal_moisture_min: minM,
           ideal_moisture_max: maxM,
@@ -195,7 +195,7 @@ function showApiKeyResult(plant) {
 
   const cleanBase = (window.BASE_URL && window.BASE_URL.startsWith('http')) 
     ? window.BASE_URL 
-    : (window.location.origin.startsWith('http') ? window.location.origin + '/api' : 'https://plantpulse-backend-qhlo.onrender.com/api');
+    : (window.location.origin.startsWith('http') ? window.location.origin + '/api' : 'https://plantoirg-backend-qhlo.onrender.com/api');
   const ingestUrl = `${cleanBase}/sensor/ingest.php`;
 
   // Build Universal Dual-Target ESP32 / ESP8266 C++ code snippet
@@ -223,7 +223,7 @@ void setup() {
   Serial.begin(115200);
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
-  Serial.println("\\n[PlantPulse] Wi-Fi Connected!");
+  Serial.println("\\n[Plantoirg] Wi-Fi Connected!");
 }
 
 void loop() {

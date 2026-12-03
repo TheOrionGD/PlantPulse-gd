@@ -62,7 +62,7 @@ async function checkAuth() {
 
       // If server returned unauthenticated, check if a valid local profile exists
       if (cachedUser && cachedUser.id) {
-        console.warn('[PlantPulse Auth] Server check unauthenticated, continuing with active local session.');
+        console.warn('[Plantoirg Auth] Server check unauthenticated, continuing with active local session.');
         populateSidebarUser(cachedUser);
         checkAdminNav(cachedUser);
         return cachedUser;
@@ -73,7 +73,7 @@ async function checkAuth() {
       redirectTo('index.html');
       return null;
     } catch (err) {
-      console.warn('[PlantPulse Auth] Server auth check offline/unavailable:', err);
+      console.warn('[Plantoirg Auth] Server auth check offline/unavailable:', err);
       if (cachedUser && cachedUser.id) {
         cachedUser.isOfflineSession = true;
         populateSidebarUser(cachedUser);
@@ -137,8 +137,8 @@ async function logout() {
   });
   clearUser();
   sessionStorage.clear();
-  if (window.PlantPulseNative && typeof window.PlantPulseNative.setAuthToken === 'function') {
-    try { window.PlantPulseNative.setAuthToken(''); } catch (e) {}
+  if (window.PlantoirgNative && typeof window.PlantoirgNative.setAuthToken === 'function') {
+    try { window.PlantoirgNative.setAuthToken(''); } catch (e) {}
   }
   try {
     await fetch(`${BASE_URL}/auth/logout.php`, {

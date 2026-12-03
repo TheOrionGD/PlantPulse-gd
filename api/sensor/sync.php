@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// PlantPulse — Idempotent Cloud Sync API Endpoint
+// Plantoirg — Idempotent Cloud Sync API Endpoint
 // Handles both single readings and batch synchronization from
 // offline-first mobile clients and hardware sensors
 // ============================================================
@@ -207,7 +207,7 @@ foreach ($readings as $item) {
                 'duplicate'   => true
             ];
         } else {
-            error_log('[PlantPulse Sync Error] ' . $e->getMessage());
+            error_log('[Plantoirg Sync Error] ' . $e->getMessage());
             $failedCount++;
             $syncedResults[] = [
                 'client_uuid' => $clientUuid,

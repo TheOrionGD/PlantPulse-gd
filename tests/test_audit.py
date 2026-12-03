@@ -1,5 +1,5 @@
 """
-PlantPulse Automated Quality Audit & Contract Verification Test Suite
+Plantoirg Automated Quality Audit & Contract Verification Test Suite
 """
 import os
 import sys
@@ -386,9 +386,9 @@ def test_cross_device_order_sync_and_persistence():
     8. Refresh both devices and verify consistent state.
     9. Log out from both portals.
     """
-    from serve_app import PlantPulseTestHandler, SHARED_ORDERS
+    from serve_app import PlantoirgTestHandler, SHARED_ORDERS
 
-    server = socketserver.TCPServer(("127.0.0.1", 8769), PlantPulseTestHandler)
+    server = socketserver.TCPServer(("127.0.0.1", 8769), PlantoirgTestHandler)
     server_thread = threading.Thread(target=server.serve_forever)
     server_thread.daemon = True
     server_thread.start()
@@ -524,7 +524,7 @@ def test_cross_device_order_sync_and_persistence():
 
 def main():
     print("=" * 60)
-    print("PlantPulse Comprehensive Senior UI/UX & Backend Audit Suite")
+    print("Plantoirg Comprehensive Senior UI/UX & Backend Audit Suite")
     print("=" * 60)
 
     run_test("File Synchronization (Root <-> Android Assets)", test_file_synchronization)

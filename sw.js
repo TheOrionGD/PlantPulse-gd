@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plantpulse-v5';
+const CACHE_NAME = 'plantoirg-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ const ASSETS_TO_CACHE = [
   './js/my-orders.js',
   './js/admin.js',
   './js/simulator.js',
-  './assets/plantpulse-logo.svg',
+  './assets/plantoirg-logo.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './manifest.json'

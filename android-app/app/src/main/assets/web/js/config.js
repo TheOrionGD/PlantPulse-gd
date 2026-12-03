@@ -1,5 +1,5 @@
 // ============================================================
-// PlantPulse — Cloud Backend API & Universal Hybrid Data Engine
+// Plantoirg — Cloud Backend API & Universal Hybrid Data Engine
 // Supports: Cloud Hosting (InfinityFree, Render, Vercel, GitHub Pages),
 // Localhost Apache/Python, Android WebView Native Bridge, and Offline Demo
 // ============================================================
@@ -11,16 +11,16 @@
   // 1. CLOUD API URL SETTING
   // If you host your backend on InfinityFree, Alwaysdata, Render, etc.,
   // you can put your public Cloud API URL here:
-  // Example: 'https://plantpulse.free.nf/api' or 'https://plantpulse.onrender.com/api'
+  // Example: 'https://plantoirg.free.nf/api' or 'https://plantoirg.onrender.com/api'
   // Leave empty ('') to auto-detect based on current hosting domain!
   // ------------------------------------------------------------
-  const DEFAULT_CLOUD_API_URL = 'https://plantpulse-backend-qhlo.onrender.com/api';
+  const DEFAULT_CLOUD_API_URL = 'https://plantoirg-backend-qhlo.onrender.com/api';
 
   // Determine Base API URL dynamically
   function computeBaseUrl() {
     // 0. Check if native bridge provides stored URL
-    if (window.PlantPulseNative && typeof window.PlantPulseNative.getCloudApiUrl === 'function') {
-      const nativeUrl = window.PlantPulseNative.getCloudApiUrl();
+    if (window.PlantoirgNative && typeof window.PlantoirgNative.getCloudApiUrl === 'function') {
+      const nativeUrl = window.PlantoirgNative.getCloudApiUrl();
       if (nativeUrl && nativeUrl.trim()) {
         return nativeUrl.trim().replace(/\/+$/, '');
       }
@@ -51,7 +51,7 @@
       return `${origin}/plant monitor app/api`;
     }
 
-    // If hosted at cloud server root (e.g. https://plantpulse.infinityfreeapp.com)
+    // If hosted at cloud server root (e.g. https://plantoirg.infinityfreeapp.com)
     return `${origin}/api`;
   }
 
@@ -62,8 +62,8 @@
   window.setCloudApiUrl = function (url) {
     if (url && url.trim()) {
       localStorage.setItem('pm_cloud_api_url', url.trim());
-      if (window.PlantPulseNative && typeof window.PlantPulseNative.setCloudApiUrl === 'function') {
-        window.PlantPulseNative.setCloudApiUrl(url.trim());
+      if (window.PlantoirgNative && typeof window.PlantoirgNative.setCloudApiUrl === 'function') {
+        window.PlantoirgNative.setCloudApiUrl(url.trim());
       }
     } else {
       localStorage.removeItem('pm_cloud_api_url');
@@ -160,7 +160,7 @@
     } catch (e) {}
   }
 
-  window.PlantPulseHybridStore = {
+  window.PlantoirgHybridStore = {
     getPlants: function () {
       const store = getStore();
       return store.plants || [];
@@ -192,19 +192,19 @@
       return store.catalog || DEFAULT_DATA.catalog;
     },
     getOrders: function () {
-      console.warn('[PlantPulse] Local orders store is disabled to ensure cross-device consistency. Fetching from shared backend required.');
+      console.warn('[Plantoirg] Local orders store is disabled to ensure cross-device consistency. Fetching from shared backend required.');
       return [];
     },
     saveOrder: function () {
-      console.warn('[PlantPulse] Local order saving is disabled. Real orders must be persisted to the backend API.');
+      console.warn('[Plantoirg] Local order saving is disabled. Real orders must be persisted to the backend API.');
       return null;
     },
     codeSensor: function () {
-      console.warn('[PlantPulse] Local codeSensor is disabled. Sensor provisioning must be persisted to the backend API.');
+      console.warn('[Plantoirg] Local codeSensor is disabled. Sensor provisioning must be persisted to the backend API.');
       return false;
     },
     updateOrderStatus: function () {
-      console.warn('[PlantPulse] Local updateOrderStatus is disabled. Order updates must be persisted to the backend API.');
+      console.warn('[Plantoirg] Local updateOrderStatus is disabled. Order updates must be persisted to the backend API.');
       return false;
     },
     getAdminStats: function () {
@@ -277,7 +277,7 @@
   function synthesizeMockApiResponse(url, options) {
     const cleanUrl = url.toLowerCase();
     const method = (options.method || 'GET').toUpperCase();
-    const store = window.PlantPulseHybridStore;
+    const store = window.PlantoirgHybridStore;
 
     // 1. Plants List
     if (cleanUrl.includes('/plants/list.php')) {
@@ -343,53 +343,53 @@
   // 3. OFFLINE-FIRST NATIVE BRIDGE HELPERS
   // ------------------------------------------------------------
   window.hasNativeBridge = function () {
-    return Boolean(window.PlantPulseNative && typeof window.PlantPulseNative.isNativeApp === 'function');
+    return Boolean(window.PlantoirgNative && typeof window.PlantoirgNative.isNativeApp === 'function');
   };
 
   window.isAppOnline = function () {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.isOnline === 'function') {
-      return window.PlantPulseNative.isOnline();
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.isOnline === 'function') {
+      return window.PlantoirgNative.isOnline();
     }
     return navigator.onLine;
   };
 
   window.saveReadingToNative = function (plantId, sensorId, moistureLevel, status) {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.saveMoistureReading === 'function') {
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.saveMoistureReading === 'function') {
       try {
-        const resStr = window.PlantPulseNative.saveMoistureReading(plantId, sensorId, moistureLevel, status);
+        const resStr = window.PlantoirgNative.saveMoistureReading(plantId, sensorId, moistureLevel, status);
         return JSON.parse(resStr);
       } catch (e) {
-        console.error('[PlantPulse] Native save error:', e);
+        console.error('[Plantoirg] Native save error:', e);
       }
     }
     return null;
   };
 
   window.getNativePlantReadings = function (plantId) {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.getPlantReadingsJson === 'function') {
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.getPlantReadingsJson === 'function') {
       try {
-        const resStr = window.PlantPulseNative.getPlantReadingsJson(plantId);
+        const resStr = window.PlantoirgNative.getPlantReadingsJson(plantId);
         return JSON.parse(resStr);
       } catch (e) {
-        console.error('[PlantPulse] Native read error:', e);
+        console.error('[Plantoirg] Native read error:', e);
       }
     }
     return [];
   };
 
   window.cacheNativePlants = function (plants) {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.cachePlants === 'function') {
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.cachePlants === 'function') {
       try {
         const jsonStr = typeof plants === 'string' ? plants : JSON.stringify(plants);
-        window.PlantPulseNative.cachePlants(jsonStr);
+        window.PlantoirgNative.cachePlants(jsonStr);
       } catch (e) {}
     }
   };
 
   window.getCachedNativePlants = function () {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.getCachedPlants === 'function') {
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.getCachedPlants === 'function') {
       try {
-        const str = window.PlantPulseNative.getCachedPlants();
+        const str = window.PlantoirgNative.getCachedPlants();
         return JSON.parse(str);
       } catch (e) {}
     }
@@ -397,16 +397,16 @@
   };
 
   window.getNativePendingCount = function () {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.getPendingCount === 'function') {
-      return window.PlantPulseNative.getPendingCount();
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.getPendingCount === 'function') {
+      return window.PlantoirgNative.getPendingCount();
     }
     return 0;
   };
 
   window.triggerNativeSync = function () {
-    if (window.hasNativeBridge() && typeof window.PlantPulseNative.triggerSyncNow === 'function') {
+    if (window.hasNativeBridge() && typeof window.PlantoirgNative.triggerSyncNow === 'function') {
       try {
-        return JSON.parse(window.PlantPulseNative.triggerSyncNow());
+        return JSON.parse(window.PlantoirgNative.triggerSyncNow());
       } catch (e) {}
     }
     return null;
@@ -414,8 +414,8 @@
 
   // Sync stored token to native bridge
   const storedToken = localStorage.getItem('pm_token');
-  if (storedToken && window.hasNativeBridge() && typeof window.PlantPulseNative.setAuthToken === 'function') {
-    window.PlantPulseNative.setAuthToken(storedToken);
+  if (storedToken && window.hasNativeBridge() && typeof window.PlantoirgNative.setAuthToken === 'function') {
+    window.PlantoirgNative.setAuthToken(storedToken);
   }
 
   // ------------------------------------------------------------
@@ -460,7 +460,7 @@
 
         // For orders, admin, and authentication: never fabricate success or save to localStorage!
         if (isStrictBackendCall) {
-          console.error('[PlantPulse] Shared backend returned non-JSON response from: ' + url);
+          console.error('[Plantoirg] Shared backend returned non-JSON response from: ' + url);
           return createJsonResponse({
             success: false,
             error: 'BACKEND_NOT_CONFIGURED',
@@ -472,7 +472,7 @@
         return synthesizeMockApiResponse(url, options);
       } catch (err) {
         if (isStrictBackendCall) {
-          console.error('[PlantPulse] Network error for backend call: ' + url, err);
+          console.error('[Plantoirg] Network error for backend call: ' + url, err);
           return createJsonResponse({
             success: false,
             error: 'NETWORK_FAILURE',
@@ -487,5 +487,5 @@
     return _nativeFetch(resource, options);
   };
 
-  console.log(`[PlantPulse] Cloud API Base URL: ${BASE_URL} (Native Bridge: ${window.hasNativeBridge()})`);
+  console.log(`[Plantoirg] Cloud API Base URL: ${BASE_URL} (Native Bridge: ${window.hasNativeBridge()})`);
 })();

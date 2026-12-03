@@ -1,5 +1,5 @@
 # ============================================================
-# PlantPulse — Production Cloud Container Deployment
+# Plantoirg — Production Cloud Container Deployment
 # Optimized for: Render Web Services, Railway, Docker
 # ============================================================
 FROM php:8.2-apache

@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// PlantPulse — Core API Configuration & Auth Engine
+// Plantoirg — Core API Configuration & Auth Engine
 // Supports: Localhost, Cloud Hosting (InfinityFree, Render, etc.),
 // Mobile App WebView, and Hardware Sensors (ESP32)
 // ============================================================
@@ -143,7 +143,7 @@ try {
     }
 
     if (!isset($pdo)) {
-        error_log('[PlantPulse Database Connection Error] ' . $errMsg);
+        error_log('[Plantoirg Database Connection Error] ' . $errMsg);
         http_response_code(500);
         $response = [
             'success' => false,
@@ -177,7 +177,7 @@ try {
         }
     }
 } catch (\Exception $schemaEx) {
-    error_log('[PlantPulse Auto-Schema Warning] ' . $schemaEx->getMessage());
+    error_log('[Plantoirg Auto-Schema Warning] ' . $schemaEx->getMessage());
 }
 
 // ===== Session Management =====
@@ -201,7 +201,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // ===== Token-Based Auth for Mobile WebView & Cloud API =====
 if (!defined('AUTH_SECRET_KEY')) {
-    define('AUTH_SECRET_KEY', getenv('AUTH_SECRET_KEY') ?: 'plantpulse_cloud_sec_token_2026');
+    define('AUTH_SECRET_KEY', getenv('AUTH_SECRET_KEY') ?: 'plantoirg_cloud_sec_token_2026');
 }
 
 function generateAuthToken($user) {

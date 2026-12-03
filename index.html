@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PlantPulse — Smart Plant Moisture Monitor (EVS)</title>
+  <title>Plantoirg — Smart Plant Moisture Monitor (EVS)</title>
   <meta name="description" content="Monitor your plant's soil moisture in real-time with smart sensor alerts. Keep your plants healthy effortlessly." />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0d1912" />
@@ -18,9 +18,9 @@
 <div class="auth-container">
   <div class="auth-card">
     <div class="auth-logo">
-      <div class="logo-icon"><img src="assets/plantpulse-logo.svg" alt="PlantPulse" /></div>
+      <div class="logo-icon"><img src="assets/plantoirg-logo.svg" alt="Plantoirg" /></div>
       <div>
-        <div class="logo-text">PlantPulse</div>
+        <div class="logo-text">Plantoirg</div>
         <div class="logo-sub">Smart Moisture Monitoring & Sensor E-Shop</div>
       </div>
     </div>
@@ -96,7 +96,7 @@
   document.getElementById('change-api-btn')?.addEventListener('click', () => {
     const current = localStorage.getItem('pm_cloud_api_url') || BASE_URL;
     const input = prompt(
-      "Enter Cloud Backend API URL (e.g. https://plantpulse.free.nf/api or https://plantpulse.onrender.com/api):\nLeave empty to reset to default:",
+      "Enter Cloud Backend API URL (e.g. https://plantoirg.free.nf/api or https://plantoirg.onrender.com/api):\nLeave empty to reset to default:",
       current
     );
     if (input !== null) {

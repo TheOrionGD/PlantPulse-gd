@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// PlantPulse — Safe Database Migration for Offline Sync
+// Plantoirg — Safe Database Migration for Offline Sync
 // Adds client_uuid column and index to moisture_readings table
 // ============================================================
 
@@ -39,7 +39,7 @@ try {
         'status'  => 'ready_for_offline_sync'
     ]);
 } catch (Exception $e) {
-    error_log('[PlantPulse Migration Error] ' . $e->getMessage());
+    error_log('[Plantoirg Migration Error] ' . $e->getMessage());
     respond([
         'success' => false,
         'message' => 'Migration failed. Please check server error log.'

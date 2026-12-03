@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — PlantPulse</title>
+  <title>Dashboard — Plantoirg</title>
   <meta name="description" content="Monitor all your plants' soil moisture levels in real-time from one dashboard." />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0d1912" />
@@ -22,9 +22,9 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <div class="logo-icon"><img src="assets/plantpulse-logo.svg" alt="PlantPulse" /></div>
+      <div class="logo-icon"><img src="assets/plantoirg-logo.svg" alt="Plantoirg" /></div>
       <div>
-        <div class="logo-name">PlantPulse</div>
+        <div class="logo-name">Plantoirg</div>
         <div class="logo-tagline">Moisture Monitor</div>
       </div>
     </div>
@@ -198,7 +198,7 @@
           </div>`;
       }).join('');
     } catch (err) {
-      const fallbackAlerts = (window.PlantPulseHybridStore && window.PlantPulseHybridStore.getAlerts()) || [];
+      const fallbackAlerts = (window.PlantoirgHybridStore && window.PlantoirgHybridStore.getAlerts()) || [];
       if (fallbackAlerts.length > 0) {
         list.innerHTML = fallbackAlerts.slice(0, 15).map(alert => {
           const icon = { critical:'🔴', low:'🟠', high:'🔵', info:'🟢' }[alert.alert_type] || '🔔';

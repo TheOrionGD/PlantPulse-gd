@@ -1,5 +1,5 @@
 -- ============================================================
--- PlantPulse — Render & Cloud MySQL Database Setup Schema
+-- Plantoirg — Render & Cloud MySQL Database Setup Schema
 -- Compatible with: TiDB Cloud Serverless, Aiven, PlanetScale, Alwaysdata, etc.
 -- ============================================================
 -- Instructions: In your Cloud MySQL console (e.g., TiDB Cloud SQL Editor,

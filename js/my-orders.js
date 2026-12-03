@@ -1,4 +1,4 @@
-// PlantPulse — My Orders JavaScript (Shared Server-Side Persistence)
+// Plantoirg — My Orders JavaScript (Shared Server-Side Persistence)
 
 let userOrdersPollInterval = null;
 
@@ -64,7 +64,7 @@ async function loadUserOrders(isSilent = false) {
         </div>`;
     }
   } catch (err) {
-    console.error('[PlantPulse Orders] Error fetching user orders:', err);
+    console.error('[Plantoirg Orders] Error fetching user orders:', err);
     if (spinner) spinner.style.display = 'none';
     if (!isSilent) {
       container.innerHTML = `

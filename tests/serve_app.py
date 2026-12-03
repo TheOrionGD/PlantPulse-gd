@@ -1,5 +1,5 @@
 """
-Local Development & Testing Server for PlantPulse Web App + Shared State Mock API
+Local Development & Testing Server for Plantoirg Web App + Shared State Mock API
 Supports cross-device order creation, admin coding, status updates, and session management.
 """
 import http.server
@@ -30,14 +30,14 @@ SHARED_ORDERS = [
         "shipping_address": "42 Green Lane, Bangalore",
         "shipping_phone": "+91 98765 43210",
         "user_name": "Yasar Arafath",
-        "user_email": "yasar@plantpulse.app",
+        "user_email": "yasar@plantoirg.app",
         "admin_notes": "Calibrated for red clay mix."
     }
 ]
 
 RECENT_SUBMISSIONS = []
 
-class PlantPulseTestHandler(http.server.SimpleHTTPRequestHandler):
+class PlantoirgTestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT_DIR, **kwargs)
 
@@ -71,7 +71,7 @@ class PlantPulseTestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({
                 "success": True,
                 "authenticated": True,
-                "user": {"id": 1, "name": "Yasar Arafath", "email": "yasar@plantpulse.app", "role": "admin"}
+                "user": {"id": 1, "name": "Yasar Arafath", "email": "yasar@plantoirg.app", "role": "admin"}
             }).encode())
         elif self.path.startswith("/api/auth/logout.php"):
             self.wfile.write(json.dumps({
@@ -216,7 +216,7 @@ class PlantPulseTestHandler(http.server.SimpleHTTPRequestHandler):
                 "success": True,
                 "message": "Login successful",
                 "token": "test-jwt-token-2026",
-                "user": {"id": 1, "name": "Yasar Arafath", "email": "yasar@plantpulse.app", "role": "admin"}
+                "user": {"id": 1, "name": "Yasar Arafath", "email": "yasar@plantoirg.app", "role": "admin"}
             }).encode())
         elif self.path.startswith("/api/auth/logout.php"):
             self.send_response(200)
@@ -278,7 +278,7 @@ class PlantPulseTestHandler(http.server.SimpleHTTPRequestHandler):
                 "payment_status": "paid",
                 "order_status": "ordered",
                 "user_name": data.get("shipping_name"),
-                "user_email": "friend@plantpulse.app",
+                "user_email": "friend@plantoirg.app",
                 "assigned_sensor_id": None,
                 "min_moisture_threshold": 40,
                 "max_moisture_threshold": 75,
@@ -374,6 +374,6 @@ class PlantPulseTestHandler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     PORT = 8088
     socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", PORT), PlantPulseTestHandler) as httpd:
-        print(f"Serving PlantPulse test server at http://127.0.0.1:{PORT}")
+    with socketserver.TCPServer(("127.0.0.1", PORT), PlantoirgTestHandler) as httpd:
+        print(f"Serving Plantoirg test server at http://127.0.0.1:{PORT}")
         httpd.serve_forever()
