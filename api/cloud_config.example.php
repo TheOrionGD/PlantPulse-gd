@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Plantoirg — Cloud Database Configuration Template
+// PlantPulse — Cloud Database Configuration Template
 // ============================================================
 // NOTE FOR RENDER:
 // When deploying to Render, it is recommended to set environment variables
@@ -14,7 +14,7 @@
 // 3. api/config.php will automatically load these credentials.
 
 $host = 'gateway01.us-east-1.prod.aws.tidbcloud.com'; // Your Cloud MySQL Host (or Render DB host)
-$db   = 'plantoirg';                                // Database Name
+$db   = 'plantpulse';                                // Database Name
 $user = 'your_username';                             // Cloud Database Username
 $pass = 'your_cloud_password';                       // Cloud Database Password
 $port = '4000';                                      // 3306 for standard MySQL, 4000 for TiDB

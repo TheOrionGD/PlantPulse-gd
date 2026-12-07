@@ -1,12 +1,12 @@
 <?php
 // ============================================================
-// Plantoirg — Database Setup & Table Migration Script
+// PlantPulse — Database Setup & Table Migration Script
 // Usage: php scripts/setup_db.php
 // Supports: Localhost MySQL & Remote Cloud MySQL (Render, TiDB, Aiven, etc.)
 // ============================================================
 
 echo "=========================================\n";
-echo "Plantoirg Database Setup Utility\n";
+echo "PlantPulse Database Setup Utility\n";
 echo "=========================================\n\n";
 
 require_once dirname(__DIR__) . '/api/config.php';
@@ -26,7 +26,7 @@ echo "Executing schema migration...\n";
 
 try {
     $pdo->exec($sql);
-    echo "SUCCESS: Plantoirg tables and initial seed data created/verified successfully!\n";
+    echo "SUCCESS: PlantPulse tables and initial seed data created/verified successfully!\n";
 } catch (Exception $e) {
     echo "ERROR: Failed to initialize database: " . $e->getMessage() . "\n";
     exit(1);

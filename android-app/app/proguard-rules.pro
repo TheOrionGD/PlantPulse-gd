@@ -1,11 +1,11 @@
-# Proguard rules for Plantoirg
+# Proguard rules for PlantPulse
 -keepattributes JavascriptInterface
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
 
--keep class com.example.plantoirg.bridge.** { *; }
--keep class com.example.plantoirg.data.model.** { *; }
+-keep class com.example.plantpulse.bridge.** { *; }
+-keep class com.example.plantpulse.data.model.** { *; }
 
 -dontwarn okhttp3.**
 -dontwarn okio.**

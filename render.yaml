@@ -1,11 +1,11 @@
 # ============================================================
-# Plantoirg — Render Infrastructure as Code (Blueprint)
+# PlantPulse — Render Infrastructure as Code (Blueprint)
 # Deploy directly to Render: https://render.com/
 # Connected with TiDB Cloud Serverless (AWS Singapore)
 # ============================================================
 services:
   - type: web
-    name: plantoirg-backend
+    name: plantpulse-backend
     runtime: docker
     plan: free
     region: singapore # Matches TiDB Cloud region (ap-southeast-1) for ultra-low latency (<2ms)
@@ -22,7 +22,7 @@ services:
       - key: DB_PORT
         value: 4000
       - key: DB_NAME
-        value: plantoirg
+        value: plantpulse
       - key: DB_USER
         value: 3VEVapfdKd76Mj2.root
       - key: DB_PASS

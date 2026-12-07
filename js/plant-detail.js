@@ -38,12 +38,12 @@ async function loadDetail() {
       }
     }
   } catch (err) {
-    console.warn('[Plantoirg] Detail network error, checking cached plants:', err);
+    console.warn('[PlantPulse] Detail network error, checking cached plants:', err);
   }
 
   // Offline & Hybrid Fallback: check cached plants
   const fallbackList = (typeof window.getCachedNativePlants === 'function' && window.getCachedNativePlants())
-    || (window.PlantoirgHybridStore && window.PlantoirgHybridStore.getPlants())
+    || (window.PlantPulseHybridStore && window.PlantPulseHybridStore.getPlants())
     || [];
 
   const plant = fallbackList.find(p => p.id == plantId) || fallbackList[0];
@@ -113,7 +113,7 @@ async function loadHistory() {
       combinedReadings = data.readings;
     }
   } catch (err) {
-    console.warn('[Plantoirg] Failed to load server history, falling back to local storage:', err);
+    console.warn('[PlantPulse] Failed to load server history, falling back to local storage:', err);
   }
 
   // Merge any pending local readings from native SQLite

@@ -1,4 +1,4 @@
-// Plantoirg — Shop & Payment JavaScript (Indian Rupees ₹ & Plant Recommender)
+// PlantPulse — Shop & Payment JavaScript (Indian Rupees ₹ & Plant Recommender)
 
 let catalogItems = [];
 let selectedPaymentMethod = 'UPI / GPay / PhonePe';
@@ -26,11 +26,11 @@ async function loadCatalog() {
       return;
     }
   } catch (err) {
-    console.warn('[Plantoirg Shop] API fetch fallback to hybrid catalog:', err);
+    console.warn('[PlantPulse Shop] API fetch fallback to hybrid catalog:', err);
   }
 
   spinner.style.display = 'none';
-  const fallbackCatalog = (window.PlantoirgHybridStore && window.PlantoirgHybridStore.getCatalog()) || [];
+  const fallbackCatalog = (window.PlantPulseHybridStore && window.PlantPulseHybridStore.getCatalog()) || [];
   if (fallbackCatalog.length > 0) {
     catalogItems = fallbackCatalog;
     renderCatalogGrid(catalogItems);
@@ -223,7 +223,7 @@ function setupFormHandlers() {
         payBtn.textContent = '🔒 Pay & Place Sensor Order';
       }
     } catch (err) {
-      console.error('[Plantoirg Shop] Order placement network/server failure:', err);
+      console.error('[PlantPulse Shop] Order placement network/server failure:', err);
       errEl.textContent = 'Could not save order to shared database: ' + (err.message || 'Connection failed. Verify cloud backend is online.');
       errEl.className = 'alert-msg show error';
       payBtn.disabled = false;

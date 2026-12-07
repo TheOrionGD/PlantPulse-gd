@@ -10,7 +10,7 @@ try {
     $stmt = $pdo->query('
         SELECT o.*, 
                COALESCE(u.name, o.shipping_name, "Customer") AS user_name, 
-               COALESCE(u.email, "customer@plantoirg.app") AS user_email, 
+               COALESCE(u.email, "customer@plantpulse.app") AS user_email, 
                COALESCE(c.name, "Custom Sensor Kit") AS catalog_name, 
                COALESCE(c.emoji, "🌱") AS emoji
         FROM orders o

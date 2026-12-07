@@ -1,4 +1,4 @@
-// Plantoirg — Hardware Simulator JavaScript
+// PlantPulse — Hardware Simulator JavaScript
 
 let userPlants = [];
 
@@ -23,12 +23,12 @@ async function loadUserPlants() {
       return;
     }
   } catch (err) {
-    console.warn('[Plantoirg] Simulator offline, checking local plant cache:', err);
+    console.warn('[PlantPulse] Simulator offline, checking local plant cache:', err);
   }
 
   // Offline & Hybrid Fallback
   const fallbackPlants = (typeof window.getCachedNativePlants === 'function' && window.getCachedNativePlants())
-    || (window.PlantoirgHybridStore && window.PlantoirgHybridStore.getPlants())
+    || (window.PlantPulseHybridStore && window.PlantPulseHybridStore.getPlants())
     || [];
 
   if (fallbackPlants.length > 0) {
@@ -185,9 +185,9 @@ function setupSimulatorControls() {
         showToast(data.message || 'Simulation error', 'error');
       }
     } catch (err) {
-      console.warn('[Plantoirg Simulator] Transmit via hybrid store fallback:', err);
-      if (window.PlantoirgHybridStore) {
-        const result = window.PlantoirgHybridStore.recordMoistureReading(plantId, sensorId, moistVal);
+      console.warn('[PlantPulse Simulator] Transmit via hybrid store fallback:', err);
+      if (window.PlantPulseHybridStore) {
+        const result = window.PlantPulseHybridStore.recordMoistureReading(plantId, sensorId, moistVal);
         resBox.style.display = 'block';
         if (result.status === 'critical' || result.status === 'low') {
           resTitle.textContent = '🔔 Intimation Alert Triggered!';

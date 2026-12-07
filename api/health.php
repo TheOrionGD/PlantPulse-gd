@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Plantoirg — Cloud API & Database Health Check
+// PlantPulse — Cloud API & Database Health Check
 // Open in browser: https://<your-cloud-domain>/api/health.php
 // ============================================================
 
@@ -28,7 +28,7 @@ try {
 
     respond([
         'success'   => true,
-        'message'   => 'Plantoirg API is operational and database is connected.',
+        'message'   => 'PlantPulse API is operational and database is connected.',
         'timestamp' => date('Y-m-d H:i:s T'),
         'status'    => 'healthy',
         'database'  => [
@@ -36,7 +36,7 @@ try {
         ]
     ]);
 } catch (Exception $e) {
-    error_log('[Plantoirg Health Check Error] ' . $e->getMessage());
+    error_log('[PlantPulse Health Check Error] ' . $e->getMessage());
     respond([
         'success' => false,
         'message' => 'Service temporarily unavailable.',

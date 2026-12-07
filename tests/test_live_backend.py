@@ -1,17 +1,17 @@
 """
-Plantoirg — Comprehensive Live Backend API Verification Suite
-Target: https://plantoirg-backend-qhlo.onrender.com/
+PlantPulse — Comprehensive Live Backend API Verification Suite
+Target: https://plantpulse-backend-qhlo.onrender.com/
 """
 
 import sys
 import json
 import requests
 
-BASE_URL = "https://plantoirg-backend-qhlo.onrender.com/api"
+BASE_URL = "https://plantpulse-backend-qhlo.onrender.com/api"
 
 def run_tests():
     print("====================================================")
-    print("🧪 Testing Plantoirg Live Cloud Backend API")
+    print("🧪 Testing PlantPulse Live Cloud Backend API")
     print(f"Target Base URL: {BASE_URL}")
     print("====================================================\n")
 

@@ -1,4 +1,4 @@
-# Plantoirg — Docker Build Ignore
+# PlantPulse — Docker Build Ignore
 .git
 .github
 android-app

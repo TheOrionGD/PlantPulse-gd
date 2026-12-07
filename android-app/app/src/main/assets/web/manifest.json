@@ -1,6 +1,6 @@
 {
-  "name": "Plantoirg Smart Plant Monitor",
-  "short_name": "Plantoirg",
+  "name": "PlantPulse Smart Plant Monitor",
+  "short_name": "PlantPulse",
   "description": "Monitor plant soil moisture levels in real-time, receive alerts, and manage hardware sensors.",
   "start_url": "index.html",
   "display": "standalone",

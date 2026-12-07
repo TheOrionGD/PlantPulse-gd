@@ -1,6 +1,6 @@
 {
-  "appId": "com.plantoirg.app",
-  "appName": "Plantoirg",
+  "appId": "com.plantpulse.app",
+  "appName": "PlantPulse",
   "webDir": ".",
   "bundledWebRuntime": false,
   "server": {

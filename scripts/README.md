@@ -1,6 +1,6 @@
-# Plantoirg Utility & Maintenance Scripts
+# PlantPulse Utility & Maintenance Scripts
 
-This directory contains standalone maintenance, migration, and container initialization scripts for Plantoirg.
+This directory contains standalone maintenance, migration, and container initialization scripts for PlantPulse.
 
 ---
 

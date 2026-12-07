@@ -1,9 +1,9 @@
-# 🌱 Plantoirg — Smart IoT Plant Monitoring System
+# 🌱 PlantPulse — Smart IoT Plant Monitoring System
 
-**Plantoirg** is a complete IoT-enabled Plant Soil Moisture Monitoring & Irrigation Management System featuring a modern Web Application, Android Mobile App (WebView APK), and Cloud-Ready PHP/MySQL REST API with Hardware Sensor Ingestion (ESP32 / NodeMCU).
+**PlantPulse** is a complete IoT-enabled Plant Soil Moisture Monitoring & Irrigation Management System featuring a modern Web Application, Android Mobile App (WebView APK), and Cloud-Ready PHP/MySQL REST API with Hardware Sensor Ingestion (ESP32 / NodeMCU).
 
-🌐 **Live Cloud Deployment**: [https://plantoirg-backend-qhlo.onrender.com/](https://plantoirg-backend-qhlo.onrender.com/)  
-🏥 **API Health Check**: [https://plantoirg-backend-qhlo.onrender.com/api/health.php](https://plantoirg-backend-qhlo.onrender.com/api/health.php)
+🌐 **Live Cloud Deployment**: [https://plantpulse-backend-qhlo.onrender.com/](https://plantpulse-backend-qhlo.onrender.com/)  
+🏥 **API Health Check**: [https://plantpulse-backend-qhlo.onrender.com/api/health.php](https://plantpulse-backend-qhlo.onrender.com/api/health.php)
 
 ---
 
@@ -94,12 +94,12 @@
 
 ## ☁️ Deploying to Render (Cloud Backend)
 
-Plantoirg is optimized for zero-configuration deployment on **Render**:
+PlantPulse is optimized for zero-configuration deployment on **Render**:
 
 ### Option A: Render Blueprint (Recommended)
 1. Push this repository to GitHub or GitLab.
 2. In [Render Dashboard](https://dashboard.render.com/), click **New** ➔ **Blueprint**.
-3. Connect your repository. Render will automatically detect [`render.yaml`](file:///o:/New%20folder%20%282%29/PLANTOIRG/render.yaml) and configure the web service with Docker runtime.
+3. Connect your repository. Render will automatically detect [`render.yaml`](file:///o:/New%20folder%20%282%29/PLANTPULSE/render.yaml) and configure the web service with Docker runtime.
 4. Supply your Cloud MySQL database credentials (e.g. from TiDB Cloud Serverless or Aiven) as environment variables (`DATABASE_URL` or `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`).
 5. Render will build and deploy your container!
 
@@ -110,14 +110,14 @@ Plantoirg is optimized for zero-configuration deployment on **Render**:
 4. Set **Health Check Path** to `/api/health.php`.
 5. Under **Environment Variables**, add:
    - `DB_HOST` (e.g. `gateway01.us-east-1.prod.aws.tidbcloud.com`)
-   - `DB_NAME` (e.g. `plantoirg`)
+   - `DB_NAME` (e.g. `plantpulse`)
    - `DB_USER` (e.g. `your_user`)
    - `DB_PASS` (e.g. `your_password`)
    - `DB_PORT` (`3306` or `4000`)
    - `DB_SSL` (`true` if your cloud DB requires TLS)
    - `AUTH_SECRET_KEY` (a random secure string)
-6. Run [`database/render_schema.sql`](file:///o:/New%20folder%20%282%29/PLANTOIRG/database/render_schema.sql) in your cloud MySQL console to initialize tables and initial admin credentials (`admin@plantmonitor.com` / `admin123`).
-7. Once deployed, verify health at: `https://plantoirg-backend-qhlo.onrender.com/api/health.php`.
+6. Run [`database/render_schema.sql`](file:///o:/New%20folder%20%282%29/PLANTPULSE/database/render_schema.sql) in your cloud MySQL console to initialize tables and initial admin credentials (`admin@plantmonitor.com` / `admin123`).
+7. Once deployed, verify health at: `https://plantpulse-backend-qhlo.onrender.com/api/health.php`.
 
 ---
 
@@ -131,10 +131,10 @@ To build the signed Google Play production bundle (`.aab`) or test `.apk`:
    **Build** ➔ **Generate Signed Bundle / APK...**
 4. Select **Android App Bundle** (for Google Play Store) or **APK** (for testing).
 5. App Signing details:
-   - **Key store path**: `android-app/keystore/plantoirg-release.jks`
-   - **Key alias**: `plantoirg`
-   - **Key store password**: `Plantoirg2026`
-   - **Key password**: `Plantoirg2026`
+   - **Key store path**: `android-app/keystore/plantpulse-release.jks`
+   - **Key alias**: `plantpulse`
+   - **Key store password**: `PlantPulse2026`
+   - **Key password**: `PlantPulse2026`
 6. Select **release** destination and click **Create**.
 7. Your signed bundle will be generated ready for Google Play Console submission!
 

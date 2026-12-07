@@ -1,8 +1,8 @@
 -- ============================================================
--- Plantoirg — InfinityFree Cloud Database Setup Schema
--- Database Name: if0_43130166_plantoirg
+-- PlantPulse — InfinityFree Cloud Database Setup Schema
+-- Database Name: if0_43130166_plantpulse
 -- Instructions: In InfinityFree vPanel phpMyAdmin, select your
--- database 'if0_43130166_plantoirg', click 'SQL', paste and run.
+-- database 'if0_43130166_plantpulse', click 'SQL', paste and run.
 -- ============================================================
 
 SET FOREIGN_KEY_CHECKS = 0;

@@ -121,7 +121,7 @@ try {
 
     // Determine live Cloud URL for sensor ingestion
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ? 'https' : 'http';
-    $hostHeader = $_SERVER['HTTP_HOST'] ?? 'plantoirg-backend-qhlo.onrender.com';
+    $hostHeader = $_SERVER['HTTP_HOST'] ?? 'plantpulse-backend-qhlo.onrender.com';
     $serverUrl = "{$protocol}://{$hostHeader}/api/sensor/ingest.php";
     if (strpos($serverUrl, 'localhost') !== false && !empty(getenv('RENDER_EXTERNAL_URL'))) {
         $serverUrl = rtrim(getenv('RENDER_EXTERNAL_URL'), '/') . '/api/sensor/ingest.php';
@@ -130,7 +130,7 @@ try {
     // Generate Universal ESP8266 & ESP32 Dual-Target firmware C++ code
     $arduinoCode = <<<CPP
 /* 
- * Plantoirg IoT Firmware C++ Code - Coded by Admin for Order #{$orderId}
+ * PlantPulse IoT Firmware C++ Code - Coded by Admin for Order #{$orderId}
  * Plant: {$order['plant_name']} ({$order['plant_type']})
  * Target Moisture Range: {$minLimit}% to {$maxLimit}%
  * Sensor ID: {$sensorId}
@@ -161,13 +161,13 @@ const int   MAX_MOISTURE = {$maxLimit};
 void setup() {
   Serial.begin(115200);
   delay(100);
-  Serial.println("\n[Plantoirg] Connecting to Wi-Fi...");
+  Serial.println("\n[PlantPulse] Connecting to Wi-Fi...");
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\n[Plantoirg] Wi-Fi Connected! IP: " + WiFi.localIP().toString());
+  Serial.println("\n[PlantPulse] Wi-Fi Connected! IP: " + WiFi.localIP().toString());
 }
 
 void loop() {
@@ -193,13 +193,13 @@ void loop() {
 
     int httpCode = http.POST(json);
     if (httpCode > 0) {
-      Serial.printf("[Plantoirg] Telemetry sent! HTTP %d: %s\n", httpCode, http.getString().c_str());
+      Serial.printf("[PlantPulse] Telemetry sent! HTTP %d: %s\n", httpCode, http.getString().c_str());
     } else {
-      Serial.printf("[Plantoirg] HTTP error: %s\n", http.errorToString(httpCode).c_str());
+      Serial.printf("[PlantPulse] HTTP error: %s\n", http.errorToString(httpCode).c_str());
     }
     http.end();
   } else {
-    Serial.println("[Plantoirg] Wi-Fi dropped. Reconnecting...");
+    Serial.println("[PlantPulse] Wi-Fi dropped. Reconnecting...");
     WiFi.reconnect();
   }
   delay(15000); // 15-second telemetry sampling interval

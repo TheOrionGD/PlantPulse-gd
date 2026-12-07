@@ -52,7 +52,7 @@ async function loadPlants(isBackground = false) {
       return;
     }
   } catch (err) {
-    console.warn('[Plantoirg] Network request failed, checking offline cache:', err);
+    console.warn('[PlantPulse] Network request failed, checking offline cache:', err);
   } finally {
     if (!isBackground || plants.length === 0) {
       showLoading(false);
@@ -61,7 +61,7 @@ async function loadPlants(isBackground = false) {
 
   // Offline & Hybrid Fallback: Load from local SQLite or Universal Hybrid Store
   const fallbackPlants = (typeof window.getCachedNativePlants === 'function' && window.getCachedNativePlants())
-    || (window.PlantoirgHybridStore && window.PlantoirgHybridStore.getPlants())
+    || (window.PlantPulseHybridStore && window.PlantPulseHybridStore.getPlants())
     || [];
 
   if (fallbackPlants.length > 0) {

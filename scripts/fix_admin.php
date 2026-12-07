@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Plantoirg — Admin Account Verification & Reset Script
+// PlantPulse — Admin Account Verification & Reset Script
 // Usage: php scripts/fix_admin.php
 // Default credentials: admin@plantmonitor.com / admin123
 // ============================================================
@@ -8,7 +8,7 @@
 require_once dirname(__DIR__) . '/api/config.php';
 
 echo "=========================================\n";
-echo "Plantoirg Admin Verification Utility\n";
+echo "PlantPulse Admin Verification Utility\n";
 echo "=========================================\n\n";
 
 try {

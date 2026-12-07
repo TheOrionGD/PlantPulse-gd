@@ -1,4 +1,4 @@
-name: Build & Package Plantoirg Android App
+name: Build & Package PlantPulse Android App
 
 on:
   push:
@@ -44,13 +44,13 @@ jobs:
       - name: Upload Signed Google Play AAB Bundle
         uses: actions/upload-artifact@v4
         with:
-          name: Plantoirg-GooglePlay-AAB
+          name: PlantPulse-GooglePlay-AAB
           path: android-app/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
 
       - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Plantoirg-Signed-APK
+          name: PlantPulse-Signed-APK
           path: android-app/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
